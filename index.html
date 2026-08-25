@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Web Tetris</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="left-panel">
+            <div class="glass-panel board-container">
+                <canvas id="game-board" width="300" height="600"></canvas>
+                <div id="game-over-screen" class="overlay hidden">
+                    <h2>Game Over</h2>
+                    <p>Score: <span id="final-score">0</span></p>
+                    <button class="btn primary-btn" onclick="tetris.restart()">Try Again</button>
+                </div>
+                <div id="pause-screen" class="overlay hidden">
+                    <h2>Paused</h2>
+                    <button class="btn primary-btn" onclick="tetris.togglePause()">Resume</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="glass-panel info-panel">
+                <div class="panel-section">
+                    <h3>Next</h3>
+                    <canvas id="next-block" width="120" height="120"></canvas>
+                </div>
+                
+                <div class="panel-section stats-section">
+                    <div class="stat-box">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="score">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Level</span>
+                        <span class="stat-value" id="level">1</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Lines</span>
+                        <span class="stat-value" id="lines">0</span>
+                    </div>
+                </div>
+
+                <div class="panel-section controls-section">
+                    <button id="pause-btn" class="btn" onclick="tetris.togglePause()">Pause</button>
+                    <button id="restart-btn" class="btn secondary-btn" onclick="tetris.restart()">Restart</button>
+                </div>
+
+                <div class="panel-section instructions-section">
+                    <h4>Controls</h4>
+                    <ul>
+                        <li><kbd>↑</kbd> Rotate</li>
+                        <li><kbd>←</kbd> <kbd>→</kbd> Move</li>
+                        <li><kbd>↓</kbd> Soft Drop</li>
+                        <li><kbd>Space</kbd> Hard Drop</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="tetris.js"></script>
+</body>
+</html>
